@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turing Machine — Theory of Computation | Theory of Language &amp; Automata</title>
+<!-- Tipografi Editorial Berkarakter: Fraunces (Display Serif) + Plus Jakarta Sans + JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+<!-- =======================================================================
+       MASTHEAD STICKY: MATERI SWITCHER + LANGUAGE (ID/EN) + THEME TOGGLE
+       ======================================================================= -->
+<header class="masthead" role="banner">
+<div class="masthead-inner">
+<a class="brand-lockup" href="index.html">
+<span class="brand-sigil">δ</span>
+<span class="brand-name" data-i18n="brandTitle">Teori Bahasa &amp; Otomata</span>
+<span class="brand-issue" data-i18n="brandIssue">Yazid Nursyafiqi</span>
+</a>
+<div class="header-controls">
+<nav aria-label="Navigasi Materi" class="topic-nav"><a class="nav-tab active" data-i18n="navTM" href="index.html">A. Turing Machine</a><a class="nav-tab" data-i18n="navCFL" href="context-free-language.html">B. Context-Free Language</a><a class="nav-tab" data-i18n="navApp" href="pemanfaatan-tbo.html">C. Applications of Formal Language Theory</a></nav>
+<div class="utility-cluster">
+<!-- Switch Bahasa ID / EN -->
+<button aria-label="Ganti Bahasa Indonesia atau Inggris" class="pill-toggle" id="langToggleBtn" type="button">
+<span class="lang-active" id="langIdBadge">ID</span>
+<span class="lang-sep">/</span>
+<span id="langEnBadge">EN</span>
+</button>
+<!-- Switch Dark / Light Mode -->
+<button aria-label="Ganti Mode Gelap atau Terang" class="pill-toggle" id="themeToggleBtn" type="button">
+<span id="themeIcon">☾</span>
+<span data-i18n="themeDark" id="themeLabel">Gelap</span>
+</button>
+</div>
+</div>
+</div>
+</header><section aria-label="3D orbital model of formal language theory" class="orbit-universe">
+<div class="orbit-caption">FORMAL LANGUAGE SYSTEM · ORBITAL MODEL</div>
+<div aria-hidden="true" class="orbit-stage">
+<div class="orbit-track orbit-pda"><span class="orbit-node">PDA</span></div>
+<div class="orbit-track orbit-dfa"><span class="orbit-node">DFA</span></div>
+<div class="orbit-track orbit-cfg"><span class="orbit-node">CFG</span></div>
+<div class="orbit-track orbit-q0"><span class="orbit-node">q₀</span></div>
+<div class="orbit-core"><strong>Formal<br/>System</strong><small>CORE</small></div>
+</div>
+</section>
+<!-- =======================================================================
+       MAIN CONTENT
+       ======================================================================= -->
+<main class="page-shell" id="top"><section class="editorial-hero reveal">
+<div>
+<div class="hero-eyebrow" data-i18n="heroEyebrow">Fondasi Ilmu Komputer &amp; Komputabilitas</div>
+<h1 class="hero-headline" data-i18n-html="heroHeadline">
+          Arsitektur <em>Bahasa Formal</em>, Mesin Abstrak, dan Batas Komputasi
+        </h1>
+<p class="hero-deck" data-i18n="heroDeck">
+          Eksplorasi terstruktur mata kuliah Teori Bahasa dan Otomata: mulai dari Mesin Turing beserta graf transisi
+          keadaannya, perbedaan antara Decidable dan Recognizable, tata bahasa bebas konteks dengan Pushdown Automata,
+          hingga penerapannya dalam rekayasa kompilator dan sistem modern.
+        </p>
+</div>
+<aside aria-label="Daftar Isi Cepat" class="hero-index-card">
+<span class="index-label" data-i18n="tocLabel">Indeks Bahasan</span>
+<ul class="index-list"><li><a href="index.html"><span class="index-num">A</span><span data-i18n="tocA1">Turing Machine &amp; Computability</span></a></li><li><a href="context-free-language.html"><span class="index-num">B</span><span data-i18n="tocB1">Context-Free Language &amp; PDA</span></a></li><li><a href="pemanfaatan-tbo.html"><span class="index-num">C</span><span data-i18n="tocC1">Applications of Formal Language Theory</span></a></li></ul>
+</aside>
+</section><section aria-labelledby="chap-tm-title" class="chapter-block is-visible" id="chap-tm">
+<div class="chapter-header reveal">
+<div>
+<span class="chapter-roman">Bagian A</span>
+<span class="chapter-meta" data-i18n="chapAMeta">Komputabilitas &amp; Mesin Universal</span>
+</div>
+<div>
+<h2 class="chapter-title" data-i18n="chapATitle" id="chap-tm-title">Turing Machine (Mesin Turing)</h2>
+<p class="chapter-subtitle" data-i18n="chapASub">
+            Model matematis paling fundamental untuk mendefinisikan apa yang dimaksud dengan algoritma dan batas masalah yang dapat dipecahkan komputer.
+          </p>
+</div>
+</div>
+<!-- A.1 What & Importance -->
+<article class="article-row reveal" id="tm-what">
+<div class="article-marginalia">
+<span class="marg-tag">ALAN TURING · 1936</span>
+<p class="marg-note" data-i18n="margA1">
+            Dirumuskan jauh sebelum arsitektur von Neumann dibangun secara fisik untuk menjawab Entscheidungsproblem.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="a1Title">1. Apa itu Turing Machine &amp; Mengapa Penting di Bidang TI?</h3>
+<p data-i18n-html="a1P1">
+<strong>Turing Machine (TM)</strong> adalah model komputasi matematis abstrak yang memanipulasi simbol pada
+            sebuah pita memori tak terbatas berdasarkan tabel aturan transisi berhingga. Meskipun tampak sangat sederhana,
+            mesin ini mampu mensimulasikan logika dari algoritma komputer modern mana pun.
+          </p>
+<ul class="editorial-list">
+<li data-i18n-html="a1Li1">
+<strong>Tesis Church–Turing:</strong> Menetapkan standar universal bahwa setiap fungsi yang dapat dihitung
+              secara algoritmik oleh manusia atau perangkat keras modern dapat dihitung oleh sebuah Turing Machine.
+            </li>
+<li data-i18n-html="a1Li2">
+<strong>Batas Kemampuan Komputer (Computability):</strong> Membuktikan secara matematis bahwa terdapat
+              masalah yang tidak mungkin diselesaikan oleh program apa pun (<em>undecidable</em>), seperti <em>Halting Problem</em>.
+            </li>
+<li data-i18n-html="a1Li3">
+<strong>Fondasi Teori Kompleksitas:</strong> Menjadi tolok ukur analisis efisiensi waktu dan memori
+              (kelas kompleksitas <code class="term">P</code>, <code class="term">NP</code>, <code class="term">PSPACE</code>).
+            </li>
+</ul>
+<!-- Catatan Tambahan A.1: Universal Turing Machine & Tesis Church-Turing -->
+<div class="pull-note teal reveal">
+<strong data-i18n="a1UtmTitle">Catatan Tambahan: Universal Turing Machine (UTM) &amp; Tesis Church–Turing</strong>
+<span data-i18n-html="a1UtmBody">
+              Sebuah <strong>Universal Turing Machine (UTM)</strong> menerima encoding deskripsi mesin lain <code class="term">⟨M⟩</code>
+              beserta input <code class="term">w</code> pada pitanya, lalu menyimulasikan jalannya <code class="term">M</code> pada <code class="term">w</code>.
+              Konsep ini menjadi cikal bakal arsitektur <em>stored-program computer</em> (program tersimpan di memori yang sama dengan data).
+              Sementara itu, <strong>Tesis Church–Turing</strong> menghubungkan ketegasan matematis Turing Machine dengan gagasan intuitif
+              "prosedur efektif/algoritmik": apa pun yang bisa dihitung secara algoritmik dapat diproses oleh TM, sehingga batas TM
+              dipandang sebagai batas komputasi algoritmik itu sendiri.
+            </span>
+</div>
+</div>
+</article>
+<!-- A.2 How it works + Interactive Graph & Tape -->
+<article class="article-row reveal" id="tm-how">
+<div class="article-marginalia">
+<span class="marg-tag">FORMAL 7-TUPLE</span>
+<p class="marg-note" data-i18n="margA2">
+            Klik Step atau Auto Run untuk mengamati sinkronisasi antara node state pada graf transisi dan pergeseran head di pita.
+          </p>
+          <div class="pull-note reveal" style="margin-top:1.1rem;">
+          <strong data-i18n="a2CfgTitle">Catatan Konfigurasi (Instantaneous Description) &amp; Variasi TM</strong>
+          <span data-i18n-html="a2CfgBody">
+                    Status sesaat TM dinyatakan sebagai konfigurasi <code class="term">u q v</code> (isi pita kiri, <em>state</em> aktif <code class="term">q</code>,
+                    dan simbol di bawah <em>head</em> beserta sisi kanannya). Meski <em>Non-deterministic Turing Machine</em> (NTM) dapat bercabang,
+                    NTM <strong>ekivalen</strong> dengan DTM dalam hal bahasa yang dikenali—hanya berbeda pada efisiensi waktu.
+                  </span>
+          </div>
+        </div>
+        <div class="article-body">
+          <h3 data-i18n="a2Title">2. Cara Kerja &amp; Visualisasi State Transition Graph</h3>
+<p data-i18n-html="a2P1">
+            Secara formal, Mesin Turing deterministik didefinisikan sebagai 7-tuple
+            <code class="term">M = (Q, Σ, Γ, δ, q₀, q_accept, q_reject)</code>. Pada setiap langkah komputasi,
+            <em>read/write head</em> membaca simbol pada sel pita aktif, menulis simbol pengganti, menggeser posisi ke kiri
+            (<code class="term">L</code>) atau kanan (<code class="term">R</code>), lalu berpindah ke <em>state</em> berikutnya.
+          </p>
+<div class="notation-strip">
+<span class="nt-v">δ(q, a) = (q', b, D)</span>  <span class="nt-m">// dari state q membaca 'a', tulis 'b', geser D ∈ {L, R}, masuk state q'</span><br/>
+<span class="nt-t">Contoh Bahasa Uji:</span> L = { aⁿbⁿ | n ≥ 1 }  <span class="nt-m">// mencocokkan setiap 'a' menjadi 'X' dengan satu 'b' menjadi 'Y'</span>
+</div>
+<!-- WORKBENCH INTERAKTIF TURING MACHINE + GRAPH -->
+<div class="lab-stage" id="tmWorkbench">
+<div class="lab-toolbar">
+<div class="lab-title-group">
+<h4 data-i18n="tmLabTitle">Laboratorium Graf Transisi &amp; Pita Mesin Turing</h4>
+<span data-i18n="tmLabSub">Pengenal bahasa L = { aⁿbⁿ | n ≥ 1 } melalui penandaan X dan Y</span>
+</div>
+<div class="lab-actions">
+<select aria-label="Pilih contoh string TM" class="lab-select" id="tmPresetSelect">
+<option value="aabb">aabb (n=2 · Valid)</option>
+<option value="aaabbb">aaabbb (n=3 · Valid)</option>
+<option value="aab">aab (Tidak seimbang · Reject)</option>
+<option value="aba">aba (Urutan salah · Reject)</option>
+</select>
+<input aria-label="Input string kustom TM" class="lab-input" id="tmCustomInput" maxlength="10" style="width:105px;" type="text" value="aabb"/>
+<button class="lab-btn primary" data-i18n="btnStep" id="tmStepBtn" type="button">Step</button>
+<button class="lab-btn teal" data-i18n="btnAuto" id="tmAutoBtn" type="button">Auto Run</button>
+<button class="lab-btn" data-i18n="btnReset" id="tmResetBtn" type="button">Reset</button>
+</div>
+</div>
+<!-- SVG STATE TRANSITION GRAPH TURING MACHINE -->
+<div class="graph-frame">
+<span class="graph-badge">STATE TRANSITION GRAPH · M(aⁿbⁿ)</span>
+<svg aria-label="Graf Transisi Keadaan Mesin Turing" class="state-graph" role="img" viewbox="0 0 760 275">
+<defs>
+<marker id="arrow-tm" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor"></path>
+</marker>
+<marker id="arrow-tm-active" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent-vermilion)"></path>
+</marker>
+</defs>
+<!-- Start arrow -->
+<line class="g-edge" marker-end="url(#arrow-tm)" x1="18" x2="54" y1="125" y2="125"></line>
+<!-- EDGES -->
+<!-- e_q0_q1: q0 -> q1 (a -> X, R) -->
+<path class="g-edge" d="M 106 125 L 222 125" id="tm-edge-q0-q1" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q0-q1" text-anchor="middle" x="164" y="114">a → X, R</text>
+<!-- e_q1_loop: q1 self loop (a -> a, R | Y -> Y, R) -->
+<path class="g-edge" d="M 236 101 C 218 52, 282 52, 264 101" id="tm-edge-q1-loop" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q1-loop" text-anchor="middle" x="250" y="54">a→a,R | Y→Y,R</text>
+<!-- e_q1_q2: q1 -> q2 (b -> Y, L) -->
+<path class="g-edge" d="M 276 125 L 392 125" id="tm-edge-q1-q2" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q1-q2" text-anchor="middle" x="334" y="114">b → Y, L</text>
+<!-- e_q2_loop: q2 self loop (a -> a, L | Y -> Y, L) -->
+<path class="g-edge" d="M 406 101 C 388 52, 452 52, 434 101" id="tm-edge-q2-loop" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q2-loop" text-anchor="middle" x="420" y="54">a→a,L | Y→Y,L</text>
+<!-- e_q2_q0: q2 -> q0 curved bottom (X -> X, R) -->
+<path class="g-edge" d="M 405 147 Q 250 218 96 147" id="tm-edge-q2-q0" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q2-q0" text-anchor="middle" x="250" y="196">X → X, R</text>
+<!-- e_q0_q3: q0 -> q3 (Y -> Y, R) -->
+<path class="g-edge" d="M 96 103 Q 250 12 560 99" id="tm-edge-q0-q3" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q0-q3" text-anchor="middle" x="335" y="24">Y → Y, R</text>
+<!-- e_q3_loop: q3 self loop (Y -> Y, R) -->
+<path class="g-edge" d="M 566 101 C 548 52, 612 52, 594 101" id="tm-edge-q3-loop" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q3-loop" text-anchor="middle" x="580" y="54">Y → Y, R</text>
+<!-- e_q3_acc: q3 -> q_acc (⊔ -> ⊔, R) -->
+<path class="g-edge" d="M 606 125 L 682 125" id="tm-edge-q3-acc" marker-end="url(#arrow-tm)"></path>
+<text class="g-edge-label" id="tm-lbl-q3-acc" text-anchor="middle" x="644" y="114">⊔ → ⊔, R</text>
+<!-- e_reject: dashed arrow to q_rej -->
+<path class="g-edge" d="M 435 148 L 555 225" id="tm-edge-rej" marker-end="url(#arrow-tm)" stroke-dasharray="4 4"></path>
+<text class="g-edge-label" id="tm-lbl-rej" text-anchor="middle" x="472" y="212">simbol tak cocok</text>
+<!-- NODES -->
+<g class="g-node is-current" id="tm-node-q0" transform="translate(80, 125)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₀</text>
+</g>
+<g class="g-node" id="tm-node-q1" transform="translate(250, 125)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₁</text>
+</g>
+<g class="g-node" id="tm-node-q2" transform="translate(420, 125)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₂</text>
+</g>
+<g class="g-node" id="tm-node-q3" transform="translate(580, 125)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₃</text>
+</g>
+<g class="g-node" id="tm-node-q_accept" transform="translate(710, 125)">
+<circle class="g-node-circle" r="25"></circle>
+<circle class="g-node-ring" r="20"></circle>
+<text class="g-node-text" style="font-size:10.5px;">q_acc</text>
+</g>
+<g class="g-node" id="tm-node-q_reject" transform="translate(580, 236)">
+<circle class="g-node-circle" r="22"></circle>
+<text class="g-node-text" style="font-size:10.5px;">q_rej</text>
+</g>
+</svg>
+</div>
+<!-- PITA MEMORI -->
+<div aria-label="Pita Memori Turing Machine" class="tape-strip" id="tmTapeStrip"></div>
+<div class="telemetry-row">
+<span>State: <strong id="tmCurState">q₀</strong></span>
+<span>Head: <strong id="tmCurHead">0</strong></span>
+<span>Steps: <strong id="tmCurSteps">0</strong></span>
+<span>Status: <strong id="tmCurStatus">RUNNING</strong></span>
+</div>
+<div aria-live="polite" class="trace-console" id="tmConsoleLog"></div>
+</div>
+</div>
+<!-- Catatan Tambahan A.2: Konfigurasi (ID) & Deterministik vs Non-Deterministik TM -->
+</article>
+<!-- A.3 Decidable vs Recognizable -->
+<article class="article-row reveal" id="tm-decidable">
+<div class="article-marginalia">
+<span class="marg-tag">HALTING BOUNDARY</span>
+<p class="marg-note" data-i18n="margA3">
+            Setiap bahasa Decidable pasti Recognizable, tetapi tidak berlaku sebaliknya.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="a3Title">3. Perbedaan Output: Decidable vs. Recognizable (Recursively Enumerable)</h3>
+<p data-i18n="a3P1">
+            Perbedaan mendasar antara kedua kelas bahasa ini terletak pada perilaku Mesin Turing ketika diberikan untai
+            masukan yang bukan anggota bahasa (w ∉ L): apakah mesin dijamin berhenti menolak, atau berisiko terjebak
+            dalam perulangan tanpa akhir (infinite loop).
+          </p>
+<div class="editorial-table-wrap">
+<table class="editorial-table">
+<thead>
+<tr>
+<th data-i18n="thDim">Dimensi Analisis</th>
+<th data-i18n="thDec">Decidable (Recursive)</th>
+<th data-i18n="thRec">Recognizable (Recursively Enumerable)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong data-i18n="td1Title">Jika Input Valid (w ∈ L)</strong></td>
+<td data-i18n="td1Dec">Mesin berhenti (halt) pada state Accept.</td>
+<td data-i18n="td1Rec">Mesin berhenti (halt) pada state Accept.</td>
+</tr>
+<tr>
+<td><strong data-i18n="td2Title">Jika Input Tidak Valid (w ∉ L)</strong></td>
+<td data-i18n="td2Dec">Mesin <strong>dijamin berhenti</strong> pada state Reject.</td>
+<td data-i18n="td2Rec">Mesin bisa berhenti di Reject <strong>ATAU berputar selamanya (loop)</strong>.</td>
+</tr>
+<tr>
+<td><strong data-i18n="td3Title">Jaminan Total Halting</strong></td>
+<td data-i18n="td3Dec">Ya (selalu bertindak sebagai decider pada semua input).</td>
+<td data-i18n="td3Rec">Tidak ada jaminan berhenti untuk input di luar bahasa.</td>
+</tr>
+<tr>
+<td><strong data-i18n="td4Title">Contoh Klasik</strong></td>
+<td data-i18n="td4Dec">Pengecekan keanggotaan CFG, keterhubungan graf, L = {aⁿbⁿ}.</td>
+<td data-i18n="td4Rec">Halting Problem A_TM = {⟨M, w⟩ | M menerima w} (Recognizable tapi Undecidable).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Catatan Tambahan A.3: Halting Problem & Co-Recognizable -->
+<div class="pull-note reveal">
+<strong data-i18n="a3HpTitle">Ilustrasi Kasus: Halting Problem &amp; Kelas Co-Recognizable</strong>
+<span data-i18n-html="a3HpBody">
+              Pada <strong>Halting Problem</strong> (<code class="term">HALT_TM = {⟨M, w⟩ | M berhenti pada w}</code>), kita bisa membuat
+              mesin yang menyimulasikan <code class="term">M</code> pada <code class="term">w</code> dan menerima jika <code class="term">M</code> berhenti—sehingga
+              <code class="term">HALT_TM</code> bersifat <strong>Recognizable</strong>. Namun tidak ada <em>decider</em> umum yang selalu berhenti dengan
+              jawaban pasti ya/tidak untuk semua pasangan <code class="term">⟨M, w⟩</code> (dibuktikan lewat argumen diagonalisasi).
+              Bahasa yang komplemennya <code class="term">L̄</code> bersifat <em>recognizable</em> disebut <strong>Co-Recognizable</strong>;
+              teorema fundamental membuktikan bahwa suatu bahasa bersifat <strong>Decidable</strong> jika dan hanya jika bahasa tersebut
+              sekaligus <em>Recognizable</em> dan <em>Co-Recognizable</em>.
+            </span>
+</div>
+</div>
+</article>
+<!-- A.4 Turing Test -->
+<article class="article-row reveal" id="tm-test">
+<div class="article-marginalia">
+<span class="marg-tag">MIND · 1950</span>
+<p class="marg-note" data-i18n="margA4">
+            "Can machines think?" — diganti oleh Turing menjadi uji operasional berbasis percakapan teks.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="a4Title">4. Apa itu Turing Test?</h3>
+<p data-i18n="a4P1">
+            Diperkenalkan oleh Alan Turing pada tahun 1950 melalui esai "Computing Machinery and Intelligence",
+            Turing Test (awalnya disebut Imitation Game) adalah metode empiris untuk mengevaluasi apakah sebuah mesin
+            mampu menunjukkan perilaku cerdas yang tidak dapat dibedakan dari manusia.
+          </p>
+<div class="pull-note teal">
+<strong data-i18n="a4CalloutTitle">Distingsi Konseptual: Turing Machine vs. Turing Test</strong>
+<span data-i18n="a4CalloutBody">
+              Turing Machine (1936) adalah model matematis untuk memformalkan algoritma dan batas komputasi, sedangkan
+              Turing Test (1950) adalah tolok ukur perilaku komunikasi dalam kecerdasan buatan.
+            </span>
+</div>
+<!-- Catatan Tambahan A.4: Kritik & Konteks Modern Turing Test -->
+<ul class="editorial-list" style="margin-top:0.85rem;">
+<li data-i18n-html="a4Li1">
+<strong>Argumen Chinese Room (John Searle):</strong> Menyoroti perbedaan antara <em>manipulasi simbol sintaktis</em>
+              mengikuti aturan dan <em>pemahaman semantik</em> yang sesungguhnya.
+            </li>
+<li data-i18n-html="a4Li2">
+<strong>Konteks AI Modern:</strong> Kemampuan meniru gaya bahasa manusia dalam percakapan tidak otomatis
+              menjamin konsistensi logika, verifikasi fakta, atau ketepatan komputasi matematis.
+            </li>
+</ul>
+</div>
+</article>
+</section></main>
+<footer class="colophon">
+<span data-i18n="footerNote">Teori Bahasa dan Otomata · Monograf Interaktif (HTML, CSS &amp; Vanilla JavaScript)</span>
+<a data-i18n="backTop" href="#top">Kembali ke Atas ↑</a>
+</footer>
+<!-- =======================================================================
+       JAVASCRIPT: BILINGUAL ENGINE, THEME SWITCH, SCROLL REVEAL, GRAPH SIMS
+       ======================================================================= -->
+<script defer="True" src="app.js"></script></body>
+</html>

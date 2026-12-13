@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Context-Free Language &amp; Pushdown Automata | Theory of Language &amp; Automata</title>
+<!-- Tipografi Editorial Berkarakter: Fraunces (Display Serif) + Plus Jakarta Sans + JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+<!-- =======================================================================
+       MASTHEAD STICKY: MATERI SWITCHER + LANGUAGE (ID/EN) + THEME TOGGLE
+       ======================================================================= -->
+<header class="masthead" role="banner">
+<div class="masthead-inner">
+<a class="brand-lockup" href="index.html">
+<span class="brand-sigil">δ</span>
+<span class="brand-name" data-i18n="brandTitle">Teori Bahasa &amp; Otomata</span>
+<span class="brand-issue" data-i18n="brandIssue">Yazid Nursyafiqi</span>
+</a>
+<div class="header-controls">
+<nav aria-label="Navigasi Materi" class="topic-nav"><a class="nav-tab" data-i18n="navTM" href="index.html">A. Turing Machine</a><a class="nav-tab active" data-i18n="navCFL" href="context-free-language.html">B. Context-Free Language</a><a class="nav-tab" data-i18n="navApp" href="pemanfaatan-tbo.html">C. Applications of Formal Language Theory</a></nav>
+<div class="utility-cluster">
+<!-- Switch Bahasa ID / EN -->
+<button aria-label="Ganti Bahasa Indonesia atau Inggris" class="pill-toggle" id="langToggleBtn" type="button">
+<span class="lang-active" id="langIdBadge">ID</span>
+<span class="lang-sep">/</span>
+<span id="langEnBadge">EN</span>
+</button>
+<!-- Switch Dark / Light Mode -->
+<button aria-label="Ganti Mode Gelap atau Terang" class="pill-toggle" id="themeToggleBtn" type="button">
+<span id="themeIcon">☾</span>
+<span data-i18n="themeDark" id="themeLabel">Gelap</span>
+</button>
+</div>
+</div>
+</div>
+</header><section aria-label="3D orbital model of formal language theory" class="orbit-universe">
+<div class="orbit-caption">FORMAL LANGUAGE SYSTEM · ORBITAL MODEL</div>
+<div aria-hidden="true" class="orbit-stage">
+<div class="orbit-track orbit-pda"><span class="orbit-node">PDA</span></div>
+<div class="orbit-track orbit-dfa"><span class="orbit-node">DFA</span></div>
+<div class="orbit-track orbit-cfg"><span class="orbit-node">CFG</span></div>
+<div class="orbit-track orbit-q0"><span class="orbit-node">q₀</span></div>
+<div class="orbit-core"><strong>Formal<br/>System</strong><small>CORE</small></div>
+</div>
+</section>
+<!-- =======================================================================
+       MAIN CONTENT
+       ======================================================================= -->
+<main class="page-shell" id="top"><section class="editorial-hero reveal">
+<div>
+<div class="hero-eyebrow" data-i18n="heroEyebrow">Fondasi Ilmu Komputer &amp; Komputabilitas</div>
+<h1 class="hero-headline" data-i18n-html="heroHeadline">
+          Arsitektur <em>Bahasa Formal</em>, Mesin Abstrak, dan Batas Komputasi
+        </h1>
+<p class="hero-deck" data-i18n="heroDeck">
+          Eksplorasi terstruktur mata kuliah Teori Bahasa dan Otomata: mulai dari Mesin Turing beserta graf transisi
+          keadaannya, perbedaan antara Decidable dan Recognizable, tata bahasa bebas konteks dengan Pushdown Automata,
+          hingga penerapannya dalam rekayasa kompilator dan sistem modern.
+        </p>
+</div>
+<aside aria-label="Daftar Isi Cepat" class="hero-index-card">
+<span class="index-label" data-i18n="tocLabel">Indeks Bahasan</span>
+<ul class="index-list"><li><a href="index.html"><span class="index-num">A</span><span data-i18n="tocA1">Turing Machine &amp; Computability</span></a></li><li><a href="context-free-language.html"><span class="index-num">B</span><span data-i18n="tocB1">Context-Free Language &amp; PDA</span></a></li><li><a href="pemanfaatan-tbo.html"><span class="index-num">C</span><span data-i18n="tocC1">Applications of Formal Language Theory</span></a></li></ul>
+</aside>
+</section><section aria-labelledby="chap-cfl-title" class="chapter-block is-visible" id="chap-cfl">
+<div class="chapter-header reveal">
+<div>
+<span class="chapter-roman">Bagian B</span>
+<span class="chapter-meta" data-i18n="chapBMeta">Hierarki Chomsky Type-2 &amp; Stack</span>
+</div>
+<div>
+<h2 class="chapter-title" data-i18n="chapBTitle" id="chap-cfl-title">Context-Free Language (CFL)</h2>
+<p class="chapter-subtitle" data-i18n="chapBSub">
+            Tata bahasa bebas konteks yang menjadi tulang punggung sintaks bahasa pemrograman, struktur bersarang, dan mesin Pushdown Automata.
+          </p>
+</div>
+</div>
+<!-- B.1 What & Relation to Chomsky Hierarchy -->
+<article class="article-row reveal" id="cfl-chomsky">
+<div class="article-marginalia">
+<span class="marg-tag">NOAM CHOMSKY · 1956</span>
+<p class="marg-note" data-i18n="margB1">
+            Type-3 ⊂ Type-2 (CFL) ⊂ Type-1 ⊂ Type-0. Klik tiap level untuk membandingkan aturan produksi dan mesinnya.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="b1Title">1. Apa itu CFL &amp; Relasinya dengan Klasifikasi Chomsky?</h3>
+<p data-i18n="b1P1">
+            Context-Free Language (CFL) adalah kelas bahasa formal yang dihasilkan oleh Context-Free Grammar (CFG).
+            Dalam Hierarki Chomsky, CFL menempati posisi Type-2: lebih ekspresif daripada Regular Language (Type-3)
+            karena mendukung rekursi bersarang, namun lebih terstruktur dan efisien diuraikan dibandingkan
+            Context-Sensitive (Type-1) maupun Unrestricted Grammar (Type-0).
+          </p>
+<!-- Interactive Chomsky Hierarchy Explorer -->
+<div class="chomsky-grid">
+<div class="chomsky-stack-btns">
+<button class="c-tier-btn" data-tier="t0" type="button">
+<span class="c-tier-title">Type-0 · Unrestricted Grammar</span>
+<span class="c-tier-sub">α → β · Turing Machine</span>
+</button>
+<button class="c-tier-btn" data-tier="t1" type="button">
+<span class="c-tier-title">Type-1 · Context-Sensitive (CSG)</span>
+<span class="c-tier-sub">uAv → uγv · Linear Bounded Automata</span>
+</button>
+<button class="c-tier-btn active" data-tier="t2" type="button">
+<span class="c-tier-title">Type-2 · Context-Free (CFG)</span>
+<span class="c-tier-sub">A → γ · Pushdown Automata (PDA)</span>
+</button>
+<button class="c-tier-btn" data-tier="t3" type="button">
+<span class="c-tier-title">Type-3 · Regular Grammar</span>
+<span class="c-tier-sub">A → aB | a · Finite Automata (DFA/NFA)</span>
+</button>
+</div>
+<div class="chomsky-reader" id="chomskyReaderBox"></div>
+</div>
+</div>
+</article>
+<!-- B.2 Why & How -->
+<article class="article-row reveal" id="cfl-why-how">
+<div class="article-marginalia">
+<span class="marg-tag">G = (V, Σ, R, S)</span>
+<p class="marg-note" data-i18n="margB2">
+            Aturan A → γ mengganti non-terminal A tanpa peduli tetangga kiri maupun kanannya.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="b2Title">2. Why (Mengapa CFL Dibutuhkan) &amp; How (Cara Kerja CFG)</h3>
+<p data-i18n="b2P1">
+            Why: Finite Automata (DFA/NFA) hanya memiliki memori sebesar jumlah state berhingga, sehingga gagal mengenali
+            struktur bersarang dengan kedalaman tak terbatas seperti kurung seimbang ((())) atau blok kode if-else berlapis.
+            CFL mengatasi keterbatasan ini dengan mekanisme substitusi rekursif.
+          </p>
+<p data-i18n="b2P2">
+            How: Sebuah CFG didefinisikan oleh 4-tuple G = (V, Σ, R, S) yang menurunkan simbol awal S secara bertahap
+            hingga menghasilkan untai simbol terminal murni dan membentuk pohon urai (Parse Tree).
+          </p>
+<div class="notation-strip">
+<span class="nt-v">G = ({S}, {a, b}, {S → aSb | ab}, S)</span><br/>
+<span class="nt-t">Derivasi:</span> S ⇒ aSb ⇒ aaSbb ⇒ aaabbb  <span class="nt-m">// membentuk pasangan simetris n = 3</span>
+</div>
+<!-- Catatan Tambahan B.2: Derivasi, Parse Tree, Ambiguitas & Batas CFL -->
+<div class="pull-note teal reveal">
+<strong data-i18n="b2NoteTitle">Catatan Derivasi, Ambiguitas Tata Bahasa &amp; Batas Ekspresivitas CFL</strong>
+<span data-i18n-html="b2NoteBody">
+              Penurunan untai dapat ditelusuri lewat <em>Leftmost Derivation</em> (mengganti non-terminal paling kiri lebih dulu) atau
+              <em>Rightmost Derivation</em>, yang divisualisasikan sebagai <strong>Parse Tree</strong>. Tata bahasa disebut
+              <strong>Ambiguous</strong> jika satu untai memiliki lebih dari satu <em>parse tree</em>—misalnya pada
+              <code class="term">E → E + E | E * E | id</code> untuk untai <code class="term">id + id * id</code> tanpa aturan presedensi.
+              Dalam kompilator, tata bahasa disusun ulang agar tidak ambigu dan mencerminkan prioritas operator. Sebaliknya, bahasa
+              seperti <code class="term">{ aⁿbⁿcⁿ | n ≥ 0 }</code> <strong>bukan CFL</strong> (dapat dibuktikan lewat <em>Pumping Lemma for CFL</em>)
+              karena memerlukan pencocokan tiga jumlah independen sekaligus.
+            </span>
+</div>
+</div>
+</article>
+<!-- B.3 Pushdown Automata (PDA) + Interactive Graph & Stack -->
+<article class="article-row reveal" id="cfl-pda">
+<div class="article-marginalia">
+<span class="marg-tag">LIFO STACK MEMORY</span>
+<p class="marg-note" data-i18n="margB3">
+            PDA = Finite State Control + Stack tak terbatas. Transisi bertuliskan: input, pop → push.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="b3Title">3. Mesin Logika CFL: Pushdown Automata (PDA) &amp; Graf Transisi</h3>
+<p data-i18n="b3P1">
+            Pushdown Automata (PDA) adalah mesin pengenal untuk Context-Free Language yang memperluas kemampuan NFA dengan
+            sebuah memori Stack (Last-In, First-Out). Saat membaca simbol input, PDA memeriksa puncak stack (Top), melakukan
+            operasi Pop atau Push, dan bertransisi antar-state.
+          </p>
+<!-- WORKBENCH INTERAKTIF PDA + STATE TRANSITION GRAPH -->
+<div class="lab-stage" id="pdaWorkbench">
+<div class="lab-toolbar">
+<div class="lab-title-group">
+<h4 data-i18n="pdaLabTitle">Simulator Pushdown Automata &amp; Graf Transisi PDA</h4>
+<span data-i18n="pdaLabSub">Notasi busur: (simbol_baca, pop_stack → push_stack) untuk L = { aⁿbⁿ | n ≥ 1 }</span>
+</div>
+<div class="lab-actions">
+<select aria-label="Pilih preset string PDA" class="lab-select" id="pdaPresetSelect">
+<option value="aaabbb">aaabbb (Valid · n=3)</option>
+<option value="aabb">aabb (Valid · n=2)</option>
+<option value="aab">aab (Sisa stack A · Reject)</option>
+<option value="abb">abb (Stack kosong dini · Reject)</option>
+</select>
+<input aria-label="Input string kustom PDA" class="lab-input" id="pdaCustomInput" maxlength="10" style="width:105px;" type="text" value="aaabbb"/>
+<button class="lab-btn teal" data-i18n="btnStep" id="pdaStepBtn" type="button">Step</button>
+<button class="lab-btn primary" data-i18n="btnRunAll" id="pdaRunBtn" type="button">Run All</button>
+<button class="lab-btn" data-i18n="btnReset" id="pdaResetBtn" type="button">Reset</button>
+</div>
+</div>
+<!-- SVG GRAPH PDA -->
+<div class="graph-frame">
+<span class="graph-badge">PDA STATE TRANSITION GRAPH · LIFO STACK</span>
+<svg aria-label="Graf Transisi Keadaan Pushdown Automata" class="state-graph" role="img" viewbox="0 0 740 220">
+<defs>
+<marker id="arrow-pda" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor"></path>
+</marker>
+<marker id="arrow-pda-active" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent-teal)"></path>
+</marker>
+</defs>
+<!-- Start arrow -->
+<line class="g-edge" marker-end="url(#arrow-pda)" x1="22" x2="64" y1="120" y2="120"></line>
+<!-- p0 -> p1: ε, ε -> Z0 -->
+<path class="g-edge" d="M 116 120 L 238 120" id="pda-edge-0-1" marker-end="url(#arrow-pda)"></path>
+<text class="g-edge-label" id="pda-lbl-0-1" text-anchor="middle" x="177" y="108">ε, ε → Z₀</text>
+<!-- p1 self loop: a, ε -> A -->
+<path class="g-edge" d="M 250 96 C 230 42, 300 42, 280 96" id="pda-edge-1-loop" marker-end="url(#arrow-pda)"></path>
+<text class="g-edge-label" id="pda-lbl-1-loop" text-anchor="middle" x="265" y="44">a, ε → A (PUSH)</text>
+<!-- p1 -> p2: b, A -> ε -->
+<path class="g-edge" d="M 291 120 L 438 120" id="pda-edge-1-2" marker-end="url(#arrow-pda)"></path>
+<text class="g-edge-label" id="pda-lbl-1-2" text-anchor="middle" x="364" y="108">b, A → ε (POP)</text>
+<!-- p2 self loop: b, A -> ε -->
+<path class="g-edge" d="M 450 96 C 430 42, 500 42, 480 96" id="pda-edge-2-loop" marker-end="url(#arrow-pda)"></path>
+<text class="g-edge-label" id="pda-lbl-2-loop" text-anchor="middle" x="465" y="44">b, A → ε (POP)</text>
+<!-- p2 -> p3: ε, Z0 -> Z0 -->
+<path class="g-edge" d="M 491 120 L 622 120" id="pda-edge-2-3" marker-end="url(#arrow-pda)"></path>
+<text class="g-edge-label" id="pda-lbl-2-3" text-anchor="middle" x="556" y="108">ε, Z₀ → Z₀</text>
+<!-- NODES -->
+<g class="g-node is-current-teal" id="pda-node-q0" transform="translate(90, 120)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₀</text>
+</g>
+<g class="g-node" id="pda-node-q1" transform="translate(265, 120)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₁</text>
+</g>
+<g class="g-node" id="pda-node-q2" transform="translate(465, 120)">
+<circle class="g-node-circle" r="24"></circle>
+<text class="g-node-text">q₂</text>
+</g>
+<g class="g-node" id="pda-node-q3" transform="translate(650, 120)">
+<circle class="g-node-circle" r="25"></circle>
+<circle class="g-node-ring" r="20"></circle>
+<text class="g-node-text">q₃</text>
+</g>
+</svg>
+</div>
+<!-- Input Stream + Vertical LIFO Stack -->
+<div class="pda-split">
+<div>
+<div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted); font-weight:700;">
+                  INPUT STREAM
+                </div>
+<div class="pda-tokens" id="pdaTokensStrip"></div>
+<div class="telemetry-row">
+<span>State: <strong id="pdaCurState">q₀</strong></span>
+<span>Status: <strong id="pdaCurStatus">READY</strong></span>
+</div>
+<div aria-live="polite" class="trace-console" id="pdaConsoleLog"></div>
+</div>
+<div>
+<div class="stack-well-header">LIFO STACK (TOP ↑)</div>
+<div aria-label="Tumpukan Stack PDA" class="stack-well" id="pdaStackWell"></div>
+</div>
+</div>
+</div>
+<!-- Catatan Tambahan B.3: ID PDA, Palindrom Genap & Batas Stack -->
+<div class="pull-note reveal" style="margin-top:1.1rem;">
+<strong data-i18n="b3NoteTitle">Catatan Konfigurasi (ID) &amp; Pola Stack pada PDA</strong>
+<span data-i18n-html="b3NoteBody">
+              Konfigurasi sesaat PDA (<em>Instantaneous Description</em>) ditulis sebagai <code class="term">(q, w, γ)</code>
+              dengan <em>state</em> <code class="term">q</code>, sisa input <code class="term">w</code>, dan isi <em>stack</em> <code class="term">γ</code>.
+              Selain <code class="term">{ aⁿbⁿ }</code>, stack LIFO sangat alami untuk mencocokkan <strong>kurung seimbang</strong>
+              (<em>push</em> saat buka kurung, <em>pop</em> saat tutup kurung) maupun <strong>palindrom genap</strong>
+<code class="term">{ wwᴿ | w ∈ {a,b}* }</code> pada kasus non-deterministik saat menebak titik tengah untai.
+              Karena <em>stack</em> hanya mengizinkan akses pada elemen teratas (LIFO), PDA tidak dapat membandingkan tiga bagian
+              terpisah secara bebas tanpa batas antrian/pita tambahan.
+            </span>
+</div>
+</div>
+</article>
+<!-- B.4 Examples -->
+<article class="article-row reveal" id="cfl-examples">
+<div class="article-marginalia">
+<span class="marg-tag">PRODUCTION CATALOG</span>
+<p class="marg-note" data-i18n="margB4">
+            Pola produksi rekursif pada ekspresi aritmetika dan struktur blok berpasangan.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="b4Title">4. Contoh-Contoh Context-Free Language</h3>
+<div class="editorial-table-wrap">
+<table class="editorial-table">
+<thead>
+<tr>
+<th data-i18n="thExLang">Konstruksi Bahasa</th>
+<th data-i18n="thExRule">Aturan Produksi CFG</th>
+<th data-i18n="thExAcc">Untai Diterima</th>
+<th data-i18n="thExRej">Untai Ditolak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong data-i18n="ex1Name">Kurung Seimbang</strong></td>
+<td><code class="term">S → (S) | SS | ε</code></td>
+<td><code class="term">()</code>, <code class="term">(())</code>, <code class="term">(()())</code></td>
+<td><code class="term">(()</code>, <code class="term">)(</code></td>
+</tr>
+<tr>
+<td><strong data-i18n="ex2Name">Palindrom Simetris</strong></td>
+<td><code class="term">S → aSa | bSb | c</code></td>
+<td><code class="term">c</code>, <code class="term">aca</code>, <code class="term">abcba</code></td>
+<td><code class="term">abca</code>, <code class="term">ab</code></td>
+</tr>
+<tr>
+<td><strong data-i18n="ex3Name">Ekspresi Aritmetika</strong></td>
+<td><code class="term">E → E+T | T</code>, <code class="term">T → T*F | F</code>, <code class="term">F → (E) | id</code></td>
+<td><code class="term">id + id * id</code>, <code class="term">(id+id)*id</code></td>
+<td><code class="term">id + * id</code>, <code class="term">(id+id</code></td>
+</tr>
+<tr>
+<td><strong data-i18n="ex4Name">Bahasa Non-CFL (Pembanding)</strong></td>
+<td><code class="term">L = { aⁿbⁿcⁿ | n ≥ 1 }</code> <span class="mono" style="font-size:0.75rem;">(Bukan CFG / Type-1)</span></td>
+<td><code class="term">abc</code>, <code class="term">aabbcc</code>, <code class="term">aaabbbccc</code></td>
+<td><code class="term">aabcc</code>, <code class="term">abcabc</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+</section></main>
+<footer class="colophon">
+<span data-i18n="footerNote">Teori Bahasa dan Otomata · Monograf Interaktif (HTML, CSS &amp; Vanilla JavaScript)</span>
+<a data-i18n="backTop" href="#top">Kembali ke Atas ↑</a>
+</footer>
+<!-- =======================================================================
+       JAVASCRIPT: BILINGUAL ENGINE, THEME SWITCH, SCROLL REVEAL, GRAPH SIMS
+       ======================================================================= -->
+<script defer="True" src="app.js"></script></body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applications of Formal Language Theory | Theory of Language &amp; Automata</title>
+<!-- Tipografi Editorial Berkarakter: Fraunces (Display Serif) + Plus Jakarta Sans + JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
+<!-- =======================================================================
+       MASTHEAD STICKY: MATERI SWITCHER + LANGUAGE (ID/EN) + THEME TOGGLE
+       ======================================================================= -->
+<header class="masthead" role="banner">
+<div class="masthead-inner">
+<a class="brand-lockup" href="index.html">
+<span class="brand-sigil">δ</span>
+<span class="brand-name" data-i18n="brandTitle">Teori Bahasa &amp; Otomata</span>
+<span class="brand-issue" data-i18n="brandIssue">Yazid Nursyafiqi</span>
+</a>
+<div class="header-controls">
+<nav aria-label="Navigasi Materi" class="topic-nav"><a class="nav-tab" data-i18n="navTM" href="index.html">A. Turing Machine</a><a class="nav-tab" data-i18n="navCFL" href="context-free-language.html">B. Context-Free Language</a><a class="nav-tab active" data-i18n="navApp" href="pemanfaatan-tbo.html">C. Applications of Formal Language Theory</a></nav>
+<div class="utility-cluster">
+<!-- Switch Bahasa ID / EN -->
+<button aria-label="Ganti Bahasa Indonesia atau Inggris" class="pill-toggle" id="langToggleBtn" type="button">
+<span class="lang-active" id="langIdBadge">ID</span>
+<span class="lang-sep">/</span>
+<span id="langEnBadge">EN</span>
+</button>
+<!-- Switch Dark / Light Mode -->
+<button aria-label="Ganti Mode Gelap atau Terang" class="pill-toggle" id="themeToggleBtn" type="button">
+<span id="themeIcon">☾</span>
+<span data-i18n="themeDark" id="themeLabel">Gelap</span>
+</button>
+</div>
+</div>
+</div>
+</header><section aria-label="3D orbital model of formal language theory" class="orbit-universe">
+<div class="orbit-caption">FORMAL LANGUAGE SYSTEM · ORBITAL MODEL</div>
+<div aria-hidden="true" class="orbit-stage">
+<div class="orbit-track orbit-pda"><span class="orbit-node">PDA</span></div>
+<div class="orbit-track orbit-dfa"><span class="orbit-node">DFA</span></div>
+<div class="orbit-track orbit-cfg"><span class="orbit-node">CFG</span></div>
+<div class="orbit-track orbit-q0"><span class="orbit-node">q₀</span></div>
+<div class="orbit-core"><strong>Formal<br/>System</strong><small>CORE</small></div>
+</div>
+</section>
+<!-- =======================================================================
+       MAIN CONTENT
+       ======================================================================= -->
+<main class="page-shell" id="top"><section class="editorial-hero reveal">
+<div>
+<div class="hero-eyebrow" data-i18n="heroEyebrow">Fondasi Ilmu Komputer &amp; Komputabilitas</div>
+<h1 class="hero-headline" data-i18n-html="heroHeadline">
+          Arsitektur <em>Bahasa Formal</em>, Mesin Abstrak, dan Batas Komputasi
+        </h1>
+<p class="hero-deck" data-i18n="heroDeck">
+          Eksplorasi terstruktur mata kuliah Teori Bahasa dan Otomata: mulai dari Mesin Turing beserta graf transisi
+          keadaannya, perbedaan antara Decidable dan Recognizable, tata bahasa bebas konteks dengan Pushdown Automata,
+          hingga penerapannya dalam rekayasa kompilator dan sistem modern.
+        </p>
+</div>
+<aside aria-label="Daftar Isi Cepat" class="hero-index-card">
+<span class="index-label" data-i18n="tocLabel">Indeks Bahasan</span>
+<ul class="index-list"><li><a href="index.html"><span class="index-num">A</span><span data-i18n="tocA1">Turing Machine &amp; Computability</span></a></li><li><a href="context-free-language.html"><span class="index-num">B</span><span data-i18n="tocB1">Context-Free Language &amp; PDA</span></a></li><li><a href="pemanfaatan-tbo.html"><span class="index-num">C</span><span data-i18n="tocC1">Applications of Formal Language Theory</span></a></li></ul>
+</aside>
+</section><section aria-labelledby="chap-app-title" class="chapter-block is-visible" id="chap-app">
+<div class="chapter-header reveal">
+<div>
+<span class="chapter-roman">Part C</span>
+<span class="chapter-meta" data-i18n="chapCMeta">Rekayasa Perangkat Lunak &amp; Sistem</span>
+</div>
+<div>
+<h2 class="chapter-title" data-i18n="chapCTitle" id="chap-app-title">Pemanfaatan Teori Bahasa Formal &amp; Automata</h2>
+<p class="chapter-subtitle" data-i18n="chapCSub">
+            Bagaimana teori abstrak automata, tata bahasa, dan komputabilitas diterapkan secara langsung pada infrastruktur teknologi informasi modern.
+          </p>
+</div>
+</div>
+<article class="article-row reveal" id="app-sec">
+<div class="article-marginalia">
+<span class="marg-tag">SYSTEMS ENGINEERING</span>
+<p class="marg-note" data-i18n="margC1">
+            Dari mesin regex hingga verifikasi protokol terdistribusi.
+          </p>
+</div>
+<div class="article-body">
+<h3 data-i18n="c1Title">Aplikasi Strategis dalam Dunia Teknologi Informasi</h3>
+<div class="editorial-table-wrap">
+<table class="editorial-table">
+<thead>
+<tr>
+<th data-i18n="thAppDomain">Bidang Penerapan</th>
+<th data-i18n="thAppTheory">Fondasi Teori TBO</th>
+<th data-i18n="thAppImpact">Dampak &amp; Implementasi Nyata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong data-i18n="app1Dom">Compiler &amp; Interpreter</strong></td>
+<td>DFA/NFA (Lexer) &amp; CFG / LL / LR Parser</td>
+<td data-i18n="app1Imp">Memecah kode sumber menjadi token leksikal lalu membangun Abstract Syntax Tree (AST) pada GCC, LLVM, V8, maupun Roslyn.</td>
+</tr>
+<tr>
+<td><strong data-i18n="app2Dom">Format Data &amp; DSL</strong></td>
+<td>Context-Free Grammar &amp; Pushdown Automata</td>
+<td data-i18n="app2Imp">Validasi struktur bersarang pada JSON, XML, HTML, query SQL, serta perancangan Domain-Specific Language (DSL).</td>
+</tr>
+<tr>
+<td><strong data-i18n="app3Dom">Protokol &amp; State Machine UI</strong></td>
+<td>Finite State Machines (FSM) &amp; Model Checking</td>
+<td data-i18n="app3Imp">Memodelkan siklus TCP handshake, alur transaksi finansial, dan mencegah state ilegal (deadlock) pada sistem kritikal.</td>
+</tr>
+<tr>
+<td><strong data-i18n="app4Dom">Analisis Statis &amp; Keamanan</strong></td>
+<td>Decidability, Automata, &amp; Ekspresi Reguler</td>
+<td data-i18n="app4Imp">Deteksi pola kerentanan kode (linter/SAST), firewall DPI, serta memahami batas analisis otomatis (Rice's Theorem).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Catatan Tambahan C.1: Pipeline Kompilator, Batas Regex & Verifikasi Sistem -->
+<div class="pull-note teal reveal" style="margin-top:1.1rem;">
+<strong data-i18n="c1NoteTitle">Catatan Praktis: Alur Pipeline Bahasa, Batas Regex &amp; Verifikasi Sistem</strong>
+<span data-i18n-html="c1NoteBody">
+<strong>1. Pipeline Kompilator:</strong> Kode sumber dipindai oleh <em>Lexer/Scanner</em> (berbasis DFA/ekspresi reguler)
+              menjadi deretan token, lalu diurai oleh <em>Parser</em> (berbasis CFG/PDA seperti LL atau LR) menjadi <em>Parse Tree / AST</em>
+              sebelum masuk ke analisis semantik, optimasi, dan pembangkitan kode.<br/>
+<strong>2. Format Data &amp; Batas Regex:</strong> Struktur bersarang seperti JSON, XML, dan ekspresi matematika memerlukan
+              tata bahasa bebas konteks; ekspresi reguler murni (<em>Regular Languages</em>) cocok untuk pola leksikal tetapi tidak cukup
+              untuk kedalaman kurung bersarang tak terbatas.<br/>
+<strong>3. Protokol, DSL &amp; Verifikasi:</strong> Mesin keadaan (<em>state machine</em>) membantu mencegah transisi ilegal pada
+              protokol jaringan dan alur aplikasi, sementara <em>Rice's Theorem</em> mengingatkan bahwa sifat semantik non-trivial program
+              secara umum tidak dapat diputuskan secara universal oleh alat analisis otomatis.
+            </span>
+</div>
+<div class="section-kicker">PENDALAMAN KONSEP · C.2</div>
+<h3>How does formal language theory actually work inside software?</h3>
+<p>Formal language theory is more than a collection of mathematical definitions.</p>
+<div class="concept-grid">
+<div class="concept-card"><div class="card-icon">⌨️</div><span class="micro-tag">REGULAR LANGUAGE · DFA/NFA</span><h4>Pattern matching &amp; input validation</h4><p>Finite automata recognize patterns that do not require stack memory, such as identifiers, postal codes, number prefixes, and tokens such as numbers and operators. The machine moves between states as it reads each character.</p></div>
+<div class="concept-card"><div class="card-icon">🧩</div><span class="micro-tag">CONTEXT-FREE GRAMMAR · PDA</span><h4>Hierarchical &amp; nested structures</h4><p>CFGs and PDAs are suitable for structures with matching pairs or arbitrary nesting depth, such as parentheses, code blocks, arithmetic expressions, and programming-language syntax. The stack stores contexts that have not yet been closed.</p></div>
+<div class="concept-card"><div class="card-icon">🔁</div><span class="micro-tag">FINITE STATE MACHINE</span><h4>Process flows &amp; protocols</h4><p>An FSM models a system with a finite set of states. Examples include login status, checkout workflows, traffic lights, network connections, and order status. A transition occurs only when the required event and condition are satisfied.</p></div>
+<div class="concept-card"><div class="card-icon">🧠</div><span class="micro-tag">TURING MACHINE · COMPUTABILITY</span><h4>Limits of algorithmic analysis</h4><p>The Turing Machine provides a model for reasoning about what can be computed algorithmically. Decidability helps explain why no general algorithm can correctly answer every possible question about program behavior.</p></div>
+</div>
+<div class="section-kicker">C.3 · STUDI KASUS VISUAL</div>
+<h3>Case study 1 — From source code to an executable program</h3>
+<p>When a programmer writes code, the computer does not immediately understand the text as machine instructions. A compiler or interpreter processes it through several stages. Select a stage below to explore its role and its connection to formal language theory.</p>
+<div aria-label="Tahapan pipeline compiler" class="pipeline" id="compilerPipeline">
+<button class="pipeline-step active" data-pipe="0" type="button">01 · SOURCE  Source code</button>
+<button class="pipeline-step" data-pipe="1" type="button">02 · LEXER  Tokenization · DFA</button>
+<button class="pipeline-step" data-pipe="2" type="button">03 · PARSER  Parsing · CFG</button>
+<button class="pipeline-step" data-pipe="3" type="button">04 · SEMANTIC  Program meaning</button>
+<button class="pipeline-step" data-pipe="4" type="button">05 · OUTPUT  IR / target code</button>
+</div>
+<div aria-live="polite" class="pipeline-detail" id="pipelineDetail"><strong>Kode sumber</strong><br/>Programmer menulis instruksi dalam bahasa tingkat tinggi. Pada tahap ini, compiler menerima rangkaian karakter sebagai masukan mentah.</div>
+<details class="expand-item">
+<summary>Concrete example: how does a lexer split `total = price + 10;`?</summary>
+<div class="expand-content">
+<p>A lexer reads characters from left to right.</p>
+<div class="notation-strip"><span class="nt-v">IDENTIFIER</span>(total)   <span class="nt-t">ASSIGN</span>(=)   <span class="nt-v">IDENTIFIER</span>(harga)   <span class="nt-t">PLUS</span>(+)   <span class="nt-v">NUMBER</span>(10)   <span class="nt-t">SEMICOLON</span>(;)</div>
+<p>The lexer does not check whether the variable price has been declared.</p>
+</div>
+</details>
+<details class="expand-item">
+<summary>What is the difference between a lexer, parser, and semantic analyzer?</summary>
+<div class="expand-content">
+<p>The lexer asks what token a character sequence represents.</p>
+</div>
+</details>
+<div class="demo-panel" id="regexDemo">
+<h4>Mini lab — Test a token pattern with a simple automaton</h4>
+<p>This simulation recognizes a simple identifier: the first character must be a letter or underscore; subsequent characters may be letters, digits, or underscores. This is an example of a regular language, not a complete programming-language syntax checker.</p>
+<div class="demo-controls"><input aria-label="Masukkan identifier" id="identifierInput" maxlength="32" type="text" value="nilai_total7"/><button class="lab-btn primary" id="checkIdentifier" type="button">Test identifier</button><button class="lab-btn" id="resetIdentifier" type="button">Reset example</button></div>
+<div class="state-track" id="identifierStates"><span class="state-chip current">q₀ · start</span><span class="state-chip">q₁ · reading characters</span><span class="state-chip">qᶠ · accepted</span></div>
+<div aria-live="polite" class="demo-result" id="identifierResult">Masukkan teks lalu tekan “Uji Identifier”.</div>
+</div>
+<div class="section-kicker">C.4 · STUDI KASUS SISTEM</div>
+<h3>Case study 2 — FSM in a digital transaction workflow</h3>
+<p>Consider the payment process in a shopping application. A transaction must not jump between states arbitrarily: an unpaid transaction cannot be marked as completed. An FSM helps define this workflow explicitly.</p>
+<div class="demo-panel" id="transactionDemo">
+<h4>Simulate transaction states</h4>
+<p>Select an event to move the state machine. Notice that not every event is valid in every state.</p>
+<div class="state-track" id="transactionStates"><span class="state-chip current">CART</span><span class="state-chip">AWAITING PAYMENT</span><span class="state-chip">PROCESSING</span><span class="state-chip">COMPLETED</span></div>
+<div class="demo-controls"><button class="lab-btn primary" data-event="checkout" type="button">Checkout</button><button class="lab-btn" data-event="paid" type="button">Payment successful</button><button class="lab-btn" data-event="ship" type="button">Order shipped</button><button class="lab-btn" data-event="deliver" type="button">Order received</button><button class="lab-btn" id="resetTransaction" type="button">Reset</button></div>
+<div aria-live="polite" class="demo-result" id="transactionResult">State awal: KERANJANG. Pilih “Checkout” untuk memulai.</div>
+</div>
+<div class="callout-warning"><strong>Catatan penting:</strong> FSM membantu memastikan transisi mengikuti rancangan, tetapi tidak otomatis menjamin seluruh sistem bebas dari kesalahan. Implementasi tetap membutuhkan validasi input, pengelolaan konkurensi, penanganan kegagalan, pengujian, dan kontrol keamanan.</div>
+<div class="section-kicker">C.5 · KAPAN MEMAKAI MODEL YANG MANA?</div>
+<h3>Choosing the right formal model for the problem</h3>
+<div class="application-map">
+<div><b>POLA SEDERHANA</b><span>Use regular expressions / DFA for tokens, formats, and character patterns that do not require nested matching.</span></div>
+<div><b>STRUKTUR REKURSIF</b><span>Use CFG / PDA for expressions, matching parentheses, and syntax with nested structures.</span></div>
+<div><b>ALUR KEADAAN</b><span>Use FSMs for protocols, workflows, UI states, and event-driven processes.</span></div>
+</div>
+<details class="expand-item">
+<summary>Can regular expressions fully validate JSON or HTML?</summary>
+<div class="expand-content">
+<p>Classical regular expressions describe regular languages.</p>
+</div>
+</details>
+<details class="expand-item">
+<summary>How does formal language theory relate to software security?</summary>
+<div class="expand-content">
+<p>Automata and grammars can model input formats.</p>
+</div>
+</details>
+<details class="expand-item">
+<summary>Examples of formal language theory beyond compilers</summary>
+<div class="expand-content">
+<p>Text editors use regex for pattern search and replacement.</p>
+</div>
+</details>
+</div>
+</article>
+</section></main>
+<footer class="colophon">
+<span data-i18n="footerNote">Teori Bahasa dan Otomata · Monograf Interaktif (HTML, CSS &amp; Vanilla JavaScript)</span>
+<a data-i18n="backTop" href="#top">Kembali ke Atas ↑</a>
+</footer>
+<!-- =======================================================================
+       JAVASCRIPT: BILINGUAL ENGINE, THEME SWITCH, SCROLL REVEAL, GRAPH SIMS
+       ======================================================================= -->
+<script defer="True" src="app.js"></script></body>
+</html>
